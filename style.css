@@ -1,0 +1,345 @@
+
+        :root {
+            --bg-color: #0f172a;       /* خلفية داكنة أنيقة */
+            --card-bg: #1e293b;        /* لون البطاقات */
+            --text-primary: #f8fafc;   /* نص أساسي */
+            --text-secondary: #94a3b8; /* نص ثانوي */
+            --accent-color: #10b981;   /* لون التميز (زمردي) */
+            --accent-hover: #059669;   /* لون التميز عند التحويم */
+            --border-color: #334155;   /* حدود */
+            --success-color: #22c55e;
+            --font-ui: 'Tajawal', sans-serif;
+            --font-arabic: 'Amiri', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            outline: none;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- شاشة البداية (Intro) --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .intro-title {
+            font-family: var(--font-arabic);
+            font-size: 5rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--border-color);
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            opacity: 0;
+            animation: spin 1s linear infinite, fadeIn 1s 0.5s forwards;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        /* --- الواجهة الرئيسية --- */
+        #main-app {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            font-family: var(--font-arabic);
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* شبكة الختمات */
+        .khetmah-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding-bottom: 5rem;
+        }
+
+        .khetmah-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .khetmah-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-color);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .card-icon {
+            color: var(--accent-color);
+            opacity: 0.5;
+        }
+
+        .progress-container {
+            background-color: var(--bg-color);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--accent-color);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .completed-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--success-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 2px 10px rgba(34, 197, 94, 0.4);
+        }
+
+        .khetmah-card.is-completed .completed-badge {
+            display: block;
+        }
+
+        .khetmah-card.is-completed {
+            border-color: var(--success-color);
+        }
+
+        /* زر الإضافة العائم */
+        .fab-add {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            border: none;
+            z-index: 100;
+        }
+
+        .fab-add:hover {
+            transform: scale(1.1) rotate(90deg);
+            background-color: var(--accent-hover);
+        }
+
+        /* --- شاشة التفاصيل (الأجزاء) --- */
+        #detail-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: 500;
+            overflow-y: auto;
+            padding: 2rem 1rem;
+        }
+
+        .detail-header {
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .btn-back:hover {
+            color: var(--text-primary);
+        }
+
+        .detail-title {
+            font-family: var(--font-arabic);
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+
+        .juz-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .juz-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .juz-card:hover {
+            border-color: var(--accent-color);
+            background-color: #263345;
+        }
+
+        .juz-card.checked {
+            background-color: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent-color);
+        }
+
+        .juz-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .juz-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .check-icon {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            color: var(--accent-color);
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.2s ease;
+        }
+
+        .juz-card.checked .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* رسالة الإتمام */
+        .completion-message {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+            border: 1px solid var(--accent-color);
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            display: none;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .completion-message h2 {
+            font-family: var(--font-arabic);
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* التجاوب */
+        @media (max-width: 600px) {
+            .intro-title { font-size: 3.5rem; }
+            header h1 { font-size: 2rem; }
+            .khetmah-grid { grid-template-columns: 1fr; }
+            .juz-grid { grid-template-columns: repeat(2, 1fr); }
+            .fab-add { bottom: 1.5rem; left: 1.5rem; width: 50px; height: 50px; font-size: 1.5rem; }
+        }

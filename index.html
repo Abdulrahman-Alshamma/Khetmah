@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ختمة - Khetmah</title>
+    <!-- استيراد خطوط عربية جميلة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <!-- شاشة البداية -->
+    <div id="intro-screen">
+        <h1 class="intro-title">ختمة</h1>
+        <div class="loader"></div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div id="main-app">
+        <header>
+            <h1>ختمة</h1>
+            <p>تتبع تلاوتك للقرآن الكريم بكل سهولة</p>
+        </header>
+
+        <div class="khetmah-grid" id="khetmah-list">
+            <!-- سيتم توليد البطاقات هنا بواسطة JavaScript -->
+        </div>
+
+        <button class="fab-add" onclick="addNewKhetmah()" title="إضافة ختمة جديدة">
+            +
+        </button>
+    </div>
+
+    <!-- شاشة التفاصيل (الأجزاء) -->
+    <div id="detail-view">
+        <div class="detail-header">
+            <button class="btn-back" onclick="closeDetailView()">➜</button>
+            <h2 class="detail-title" id="detail-title">الختمة الأولى</h2>
+        </div>
+
+        <div class="completion-message" id="completion-msg">
+            <h2>تمّت الختمة</h2>
+            <p>تقبل الله منا ومنكم</p>
+        </div>
+
+        <div class="juz-grid" id="juz-list">
+            <!-- سيتم توليد الأجزاء هنا -->
+        </div>
+    </div>
+
+    <script src="main.js">
+    </script>
+</body>
+</html>
